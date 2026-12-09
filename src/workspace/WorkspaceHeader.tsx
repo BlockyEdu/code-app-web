@@ -5,6 +5,7 @@ import {
   CheckOutlined,
   CloudUploadOutlined,
   CodeOutlined,
+  CrownOutlined,
   EllipsisOutlined,
   ExperimentOutlined,
   GlobalOutlined,
@@ -31,6 +32,7 @@ import { t } from "../lib/i18n";
 import { kindLabel } from "../lib/kind-label";
 import { useLocaleStore } from "../lib/locale-store";
 import { navigate } from "../lib/navigate";
+import { openMembership } from "../lib/site-links";
 import {
   type EditorMode,
   isAppStudioKind,
@@ -438,6 +440,13 @@ export function WorkspaceHeader({ isRunning, onRun }: WorkspaceHeaderProps) {
               </button>
             </Tooltip>
           </Dropdown>
+
+          <Tooltip title={t("site.navMembership")}>
+            <button type="button" className={styles.authBtn} onClick={() => openMembership()}>
+              <CrownOutlined />
+              <span className={styles.optionalLabel}>{t("site.navMembership")}</span>
+            </button>
+          </Tooltip>
 
           {user ? (
             <UserAvatarMenu user={user} onLogout={logout} />

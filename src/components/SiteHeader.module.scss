@@ -91,6 +91,40 @@
   margin-left: auto;
 }
 
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: $radius-lg;
+  background: transparent;
+  color: $site-text-secondary;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: $site-text;
+    background: $site-bg;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #{$site-primary}40;
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  margin-inline: 4px;
+  background: $site-border;
+  flex-shrink: 0;
+}
+
 @media (min-width: 960px) {
   .inner {
     flex-wrap: nowrap;

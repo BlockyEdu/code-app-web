@@ -32,21 +32,25 @@ export function useSiteActions(): SiteActions {
 
 interface SiteShellProps {
   trial?: boolean;
+  /** Full-bleed page (membership hero). Skips the centered content column. */
+  bleed?: boolean;
   children: ReactNode;
 }
 
-export function SiteShell({ trial = false, children }: SiteShellProps) {
+export function SiteShell({ trial = false, bleed = false, children }: SiteShellProps) {
   const antdLocale = useLocaleStore((s) => s.antdLocale);
   return (
     <ConfigProvider locale={antdLocale} theme={siteAntdTheme}>
       <AntdApp>
-        <SiteShellInner trial={trial}>{children}</SiteShellInner>
+        <SiteShellInner trial={trial} bleed={bleed}>
+          {children}
+        </SiteShellInner>
       </AntdApp>
     </ConfigProvider>
   );
 }
 
-function SiteShellInner({ trial = false, children }: SiteShellProps) {
+function SiteShellInner({ trial = false, bleed = false, children }: SiteShellProps) {
   const { message } = AntdApp.useApp();
   const user = useAuthStore((s) => s.user);
   const authInitialized = useAuthStore((s) => s.initialized);
@@ -165,7 +169,7 @@ function SiteShellInner({ trial = false, children }: SiteShellProps) {
             }
           />
         ) : null}
-        <main className={styles.main}>{children}</main>
+        <main className={bleed ? styles.mainBleed : styles.main}>{children}</main>
         <SiteFooter />
         <NewProjectDialog
           open={showNewProjectDialog}

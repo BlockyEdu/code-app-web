@@ -10,6 +10,13 @@ export function shouldAttemptRefresh(input: {
   if (input.alreadyRetried) return false;
   if (input.status !== 401) return false;
   const pathname = input.path.split("?")[0] ?? input.path;
-  if (pathname === "/auth/refresh" || pathname === "/auth/login") return false;
+  if (
+    pathname === "/auth/refresh" ||
+    pathname === "/auth/login" ||
+    pathname === "/auth/oidc/session" ||
+    pathname === "/auth/oidc/exchange"
+  ) {
+    return false;
+  }
   return true;
 }

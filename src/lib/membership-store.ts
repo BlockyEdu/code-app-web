@@ -1,7 +1,8 @@
 import { create } from "zustand";
-import { api } from "./api";
 import { loginTermsConsented } from "../components/LoginTermsGate";
+import { api } from "./api";
 import { FEATURE, type MembershipResponse, type PlanCode } from "./membership-types";
+import { getAccessToken } from "./session";
 
 interface MembershipState {
   loaded: boolean;
@@ -40,7 +41,9 @@ export const useMembershipStore = create<MembershipState>((set, get) => ({
   async ensureTrialOnEntry() {
     if (ensureTrialInflight) return ensureTrialInflight;
     ensureTrialInflight = (async () => {
-      if (loginTermsConsented()) {
+      // /commerce/* requires in-memory OIDC Bearer. After a full reload only
+      // `be_code_session` remains — a commerce 401 used to bounce the SPA to /login.
+      if (getAccessToken() && loginTermsConsented()) {
         try {
           await api.acceptCurrentLegalPolicy();
         } catch {

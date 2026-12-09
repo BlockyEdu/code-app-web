@@ -1,6 +1,7 @@
 import { t } from "../lib/i18n";
 import { useMembershipStore } from "../lib/membership-store";
 import { planLabel } from "../lib/membership-types";
+import { openMembership } from "../lib/site-links";
 
 interface ProRunModalProps {
   onClose: () => void;
@@ -22,9 +23,9 @@ export function ProRunModal({ onClose }: ProRunModalProps) {
         {trialActive ? <p>{t("membership.exportWarning")}</p> : null}
         <p>{t("membership.compareLead")}</p>
         <div className="modal-actions">
-          <a className="btn-primary" href="/membership">
+          <button type="button" className="btn-primary" onClick={() => openMembership()}>
             {t("membership.upgrade")}
-          </a>
+          </button>
           <button type="button" className="btn-ghost" onClick={onClose}>
             {t("membership.later")}
           </button>

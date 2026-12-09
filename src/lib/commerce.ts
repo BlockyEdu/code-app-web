@@ -66,3 +66,32 @@ export function sellableOfferings(
 export function offeringIdOf(item: CommerceJson): string {
   return String(item.id ?? item.offeringId ?? item.sku ?? "");
 }
+
+export function methodsForCurrency(
+  methods: CommerceJson[],
+  currency: string | undefined,
+): CommerceJson[] {
+  const wanted = currency?.trim().toUpperCase();
+  if (!wanted) return methods;
+  return methods.filter((item) => {
+    const currencies = Array.isArray(item.currencies) ? item.currencies : [];
+    if (currencies.length === 0) return true;
+    return currencies.some((value) => String(value).toUpperCase() === wanted);
+  });
+}
+
+export function methodIdOf(item: CommerceJson): string {
+  return String(item.providerId ?? item.id ?? item.configId ?? "");
+}
+
+export function methodLabelOf(item: CommerceJson): string {
+  return String(item.name ?? item.providerId ?? item.id ?? item.configId ?? "");
+}
+
+export function checkoutEntryVisible(input: {
+  paymentsMode: string;
+  methodCount: number;
+}): boolean {
+  if (input.paymentsMode === "disabled") return false;
+  return input.methodCount > 0;
+}

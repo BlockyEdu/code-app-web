@@ -8,6 +8,7 @@ export interface MembershipResponse {
   subjectId?: string;
   productCode?: string;
   mode?: EntitlementMode;
+  monetization?: "off" | "hosted";
   snapshot?: {
     effectivePlan: PlanCode;
     trial?: { active: boolean; endsAt: string | null; consumed: boolean };

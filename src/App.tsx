@@ -12,11 +12,12 @@ import { t } from "./lib/i18n";
 import { useLocaleStore } from "./lib/locale-store";
 import { useMembershipStore } from "./lib/membership-store";
 import { isAboutPath, isLaunchPath, isSamplePath, isWorkspacePath } from "./lib/navigate";
+import { openMembership } from "./lib/site-links";
 import { AboutPage } from "./pages/AboutPage";
 import { AuthCallbackPage } from "./pages/AuthCallbackPage";
 import { HomePage } from "./pages/HomePage";
 import { LaunchPage } from "./pages/LaunchPage";
-import { LegalPrivacyPage, LegalTermsPage, LegalTrialDeletionPage } from "./pages/LegalPages";
+import { LegalPrivacyPage, LegalTermsPage } from "./pages/LegalPages";
 import { LoginPage } from "./pages/LoginPage";
 import { MembershipPage } from "./pages/MembershipPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
@@ -49,9 +50,8 @@ export default function App() {
   useEffect(() => {
     setUnauthorizedHandler(openLoginPrompt);
     setEntitlementRequiredHandler((err: EntitlementRequiredError) => {
-      const edu = import.meta.env.VITE_EDU_APP_URL?.replace(/\/$/, "") || "http://localhost:18082";
       const go = window.confirm(t("membership.upgradeConfirm", { message: err.message }));
-      if (go) window.location.href = `${edu}/membership`;
+      if (go) openMembership();
     });
   }, [openLoginPrompt]);
 
@@ -81,6 +81,12 @@ export default function App() {
     void fetchMembership();
   }, [user, locale, fetchMembership]);
 
+  useEffect(() => {
+    if (path !== "/legal/trial-deletion") return;
+    window.history.replaceState({}, "", "/legal/terms#trial");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }, [path]);
+
   if (isAuthCallback) {
     return <AuthCallbackPage />;
   }
@@ -88,14 +94,11 @@ export default function App() {
   if (isLogin) {
     return <LoginPage />;
   }
-  if (isLegalTerms) {
+  if (isLegalTerms || isLegalTrialDeletion) {
     return <LegalTermsPage product="BlockyEdu 编程工作台" />;
   }
   if (isLegalPrivacy) {
     return <LegalPrivacyPage product="BlockyEdu 编程工作台" />;
-  }
-  if (isLegalTrialDeletion) {
-    return <LegalTrialDeletionPage product="BlockyEdu 编程工作台" />;
   }
 
   if (isMembership) {

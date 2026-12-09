@@ -1,5 +1,6 @@
 import { CheckOutlined, GlobalOutlined } from "@ant-design/icons";
-import { Dropdown, type MenuProps } from "antd";
+import { Dropdown, type MenuProps, Tooltip } from "antd";
+import { useState } from "react";
 import { t } from "../lib/i18n";
 import { APP_LOCALES, LOCALE_LABELS, useLocaleStore } from "../lib/locale-store";
 import styles from "./LocaleSwitcher.module.scss";
@@ -20,6 +21,8 @@ export function LocaleSwitcher({
   const locale = useLocaleStore((s) => s.locale);
   const setLocale = useLocaleStore((s) => s.setLocale);
   const current = LOCALE_LABELS[locale];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [tipOpen, setTipOpen] = useState(false);
 
   const items: MenuProps["items"] = APP_LOCALES.map((key) => ({
     key,
@@ -29,17 +32,38 @@ export function LocaleSwitcher({
     onClick: () => setLocale(key),
   }));
 
+  const trigger = (
+    <button
+      type="button"
+      className={buttonClass(labeled, light)}
+      aria-label={`${t("locale.switcherAria")}, ${current}`}
+      title={light && !labeled ? undefined : t("locale.switcherTitle")}
+    >
+      <GlobalOutlined />
+      {labeled ? <span>{current}</span> : null}
+    </button>
+  );
+
   return (
-    <Dropdown menu={{ items }} placement="bottomRight" trigger={["click"]}>
-      <button
-        type="button"
-        className={buttonClass(labeled, light)}
-        aria-label={`${t("locale.switcherAria")}, ${current}`}
-        title={t("locale.switcherTitle")}
-      >
-        <GlobalOutlined />
-        {labeled ? <span>{current}</span> : null}
-      </button>
+    <Dropdown
+      menu={{ items }}
+      placement="bottomRight"
+      trigger={["click"]}
+      open={light && !labeled ? menuOpen : undefined}
+      onOpenChange={light && !labeled ? setMenuOpen : undefined}
+    >
+      {light && !labeled ? (
+        <Tooltip
+          title={t("locale.switcherTitle")}
+          placement="bottom"
+          open={menuOpen ? false : tipOpen}
+          onOpenChange={setTipOpen}
+        >
+          {trigger}
+        </Tooltip>
+      ) : (
+        trigger
+      )}
     </Dropdown>
   );
 }

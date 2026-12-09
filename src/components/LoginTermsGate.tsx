@@ -100,10 +100,6 @@ export function LoginTermsCheckbox({
           style={linkStyle}
         >
           {t("login.privacyPolicy")}
-        </a>{" "}
-        {t("login.agreeAnd")}
-        <a href="/legal/trial-deletion" target="_blank" rel="noopener noreferrer" style={linkStyle}>
-          {t("login.trialDeletion")}
         </a>
       </span>
     </label>

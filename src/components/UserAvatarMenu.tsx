@@ -1,8 +1,9 @@
-import { LogoutOutlined, UserOutlined } from "@ant-design/icons";
+import { CrownOutlined, LogoutOutlined, UserOutlined } from "@ant-design/icons";
 import { Avatar, Button, Dropdown } from "antd";
 import type { AuthUser } from "../lib/auth-store";
 import { t } from "../lib/i18n";
 import { useLocaleStore } from "../lib/locale-store";
+import { openMembership } from "../lib/site-links";
 import styles from "./UserAvatarMenu.module.scss";
 
 interface UserAvatarMenuProps {
@@ -53,6 +54,15 @@ export function UserAvatarMenu({
           </div>
           <Button
             type="text"
+            size="small"
+            className={styles.menuBtn}
+            icon={<CrownOutlined />}
+            onClick={() => openMembership()}
+          >
+            {t("site.navMembership")}
+          </Button>
+          <Button
+            type="text"
             danger
             size="small"
             className={styles.logoutBtn}
@@ -69,7 +79,15 @@ export function UserAvatarMenu({
         className={showName ? styles.triggerLabeled : styles.trigger}
         aria-label={displayName}
       >
-        <Avatar size={showName ? 24 : 28} style={{ background: "#2563eb" }} icon={<UserOutlined />}>
+        <Avatar
+          size={showName ? 24 : light ? 36 : 28}
+          style={{
+            background: "#2563eb",
+            fontSize: light && !showName ? 15 : undefined,
+            fontWeight: light && !showName ? 700 : undefined,
+          }}
+          icon={<UserOutlined />}
+        >
           {initialOf(displayName)}
         </Avatar>
         {showName ? <span className={styles.triggerName}>{displayName}</span> : null}

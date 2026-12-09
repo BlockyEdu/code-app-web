@@ -818,34 +818,47 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ channels }),
     }),
-  getMembership: () => request<MembershipResponse>("/membership"),
+  getMembership: () => request<MembershipResponse>("/membership", { skipAuthHandlers: true }),
   ensureTrial: (body?: { organizationId?: string }) =>
     request<unknown>("/membership/trial/ensure", {
       method: "POST",
       body: JSON.stringify(body ?? {}),
       // Strict Mode remounts App effect → avoid duplicate trial ensure
       coalesce: true,
+      // Missing OIDC for entitlement must not bounce the whole SPA to /login.
+      skipAuthHandlers: true,
     }),
-  commerceCatalog: (market?: string) =>
-    request<Record<string, unknown>>(
-      `/commerce/catalog${market ? `?market=${encodeURIComponent(market)}` : ""}`,
-    ),
+  commerceCatalog: (market?: string, kind?: string) => {
+    const params = new URLSearchParams();
+    if (market) params.set("market", market);
+    if (kind) params.set("kind", kind);
+    const qs = params.toString();
+    return request<Record<string, unknown>>(`/commerce/catalog${qs ? `?${qs}` : ""}`, {
+      skipAuthHandlers: true,
+    });
+  },
   commerceMethods: (currency?: string) =>
     request<Record<string, unknown>>(
       `/commerce/methods${currency ? `?currency=${encodeURIComponent(currency)}` : ""}`,
+      { skipAuthHandlers: true },
     ),
-  commerceLegal: () => request<Record<string, unknown>>("/commerce/legal"),
+  commerceLegal: () =>
+    request<Record<string, unknown>>("/commerce/legal", { skipAuthHandlers: true }),
   commerceAcceptLegal: (body: Record<string, unknown>) =>
     request<Record<string, unknown>>("/commerce/legal/accept", {
       method: "POST",
       body: JSON.stringify(body),
+      skipAuthHandlers: true,
     }),
   acceptCurrentLegalPolicy: async () => {
-    const legal = await request<{ accepted?: boolean; policyVersion?: string }>("/commerce/legal");
+    const legal = await request<{ accepted?: boolean; policyVersion?: string }>("/commerce/legal", {
+      skipAuthHandlers: true,
+    });
     if (legal?.accepted || !legal?.policyVersion) return legal;
     return request("/commerce/legal/accept", {
       method: "POST",
       body: JSON.stringify({ policyVersion: legal.policyVersion }),
+      skipAuthHandlers: true,
     });
   },
   commerceCreateOrder: (body: Record<string, unknown>) =>

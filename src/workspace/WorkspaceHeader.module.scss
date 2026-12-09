@@ -187,10 +187,12 @@
 
 .authBtn {
   @include flex-center();
+  gap: $space-1;
   flex-shrink: 0;
   height: 28px;
   padding: 0 10px;
   border: 1px solid $color-border;
+  text-decoration: none;
   background: $color-bg-elevated;
   color: $color-text-secondary;
   cursor: pointer;

@@ -23,16 +23,28 @@
 }
 
 .iconBtnLight {
-  @extend .iconBtn;
-
-  border-color: $site-border;
-  background: $site-card;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: $radius-lg;
+  background: transparent;
   color: $site-text-secondary;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
 
   &:hover {
-    border-color: $site-primary;
-    background: $site-card;
-    color: $site-primary;
+    color: $site-text;
+    background: $site-bg;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #{$site-primary}40;
   }
 }
 

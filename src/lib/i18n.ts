@@ -55,6 +55,36 @@ export function getLocale(): AppLocale {
   return useLocaleStore.getState().locale;
 }
 
+/** BCP 47 tag for `Intl`. */
+export function intlLocale(locale: AppLocale = getLocale()): string {
+  switch (locale) {
+    case "en":
+      return "en-US";
+    case "zh-CN":
+      return "zh-CN";
+    case "zh-TW":
+      return "zh-TW";
+    case "ja":
+      return "ja-JP";
+    case "ko":
+      return "ko-KR";
+    case "pt":
+      return "pt-PT";
+    case "nl":
+      return "nl-NL";
+    case "it":
+      return "it-IT";
+    case "es":
+      return "es-ES";
+    case "fr":
+      return "fr-FR";
+    default: {
+      const unexpected: never = locale;
+      return unexpected;
+    }
+  }
+}
+
 export function tFor(
   locale: AppLocale,
   key: string,

@@ -1,12 +1,12 @@
-import { LoginOutlined, PlusOutlined } from "@ant-design/icons";
-import { Button } from "antd";
+import { PlusOutlined, UserOutlined } from "@ant-design/icons";
+import { Button, Tooltip } from "antd";
 import { usePathname } from "../hooks/usePathname";
 import { useAuthStore } from "../lib/auth-store";
 import { appBrandTitle } from "../lib/deploy-profile";
 import { t } from "../lib/i18n";
 import { useLocaleStore } from "../lib/locale-store";
 import { isProjectsPath, isSamplesListPath, navigate } from "../lib/navigate";
-import { coursePlatformUrl } from "../lib/site-links";
+import { coursePlatformUrl, openMembership } from "../lib/site-links";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { LogoMark } from "./Logo";
 import styles from "./SiteHeader.module.scss";
@@ -48,24 +48,33 @@ export function SiteHeader({ onNewProject }: SiteHeaderProps) {
           <a className={styles.navBtn} href={coursePlatformUrl()} target="_blank" rel="noreferrer">
             {t("site.navCourses")}
           </a>
+          <button
+            type="button"
+            className={`${styles.navBtn} ${path === "/membership" ? styles.navBtnActive : ""}`}
+            onClick={() => openMembership()}
+          >
+            {t("site.navMembership")}
+          </button>
         </nav>
         <div className={styles.actions}>
           <Button type="primary" icon={<PlusOutlined />} onClick={onNewProject}>
             {t("site.newProject")}
           </Button>
-          <LocaleSwitcher light labeled />
+          <LocaleSwitcher light />
+          <span className={styles.divider} aria-hidden />
           {user ? (
-            <UserAvatarMenu
-              user={user}
-              light
-              showName
-              onLogout={logout}
-              logoutLabel={t("hub.logout")}
-            />
+            <UserAvatarMenu user={user} light onLogout={logout} logoutLabel={t("hub.logout")} />
           ) : (
-            <Button icon={<LoginOutlined />} onClick={openLoginPrompt}>
-              {t("site.signIn")}
-            </Button>
+            <Tooltip title={t("site.signIn")} placement="bottom">
+              <button
+                type="button"
+                className={styles.iconBtn}
+                onClick={openLoginPrompt}
+                aria-label={t("site.signIn")}
+              >
+                <UserOutlined />
+              </button>
+            </Tooltip>
           )}
         </div>
       </div>

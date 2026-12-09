@@ -16,6 +16,7 @@ import {
   signInRedirect,
   signOutRedirect,
 } from "@luminaryworks/auth-react";
+import { establishProductSession } from "./product-session";
 import { rememberPageToken } from "./session";
 
 export type { LuminaryAuthSession, LuminaryIdpConfig };
@@ -131,6 +132,7 @@ export async function idpHandleCallback(): Promise<{
   if (!isIdpConfigured(config)) throw new Error("IdP not configured");
   const { session, returnUrl } = await handleSignInCallback(config);
   rememberPageToken(session.accessToken, config.tokenStorageKey);
+  await establishProductSession(session.idToken);
   return { accessToken: session.accessToken, returnUrl, session };
 }
 

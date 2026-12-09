@@ -23,6 +23,7 @@ import {
   LOGIN_LOCALE_OPTIONS,
   useLocaleStore,
 } from "../lib/locale-store";
+import { establishProductSession } from "../lib/product-session";
 import { rememberPageToken } from "../lib/session";
 import styles from "./login-stage.module.scss";
 
@@ -183,6 +184,7 @@ export function LoginPage() {
   const onOidcSession = useCallback(
     async (session: LuminaryAuthSession, next?: string) => {
       rememberPageToken(session.accessToken, config.tokenStorageKey);
+      await establishProductSession(session.idToken);
       await fetchMe();
       if (isProductLoginPopup()) {
         notifyProductLoginOpener();

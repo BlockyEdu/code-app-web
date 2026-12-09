@@ -17,6 +17,12 @@
   padding-bottom: $site-section-mobile;
 }
 
+.mainBleed {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
 .gate {
   min-height: 100vh;
   display: grid;
