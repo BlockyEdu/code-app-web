@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { usePathname } from "./hooks/usePathname";
+import { isAccountPath } from "./lib/account-route";
 import {
   type EntitlementRequiredError,
   setEntitlementRequiredHandler,
@@ -14,6 +15,7 @@ import { useMembershipStore } from "./lib/membership-store";
 import { isAboutPath, isLaunchPath, isSamplePath, isWorkspacePath } from "./lib/navigate";
 import { openMembership } from "./lib/site-links";
 import { AboutPage } from "./pages/AboutPage";
+import { AccountPage } from "./pages/AccountPage";
 import { AuthCallbackPage } from "./pages/AuthCallbackPage";
 import { HomePage } from "./pages/HomePage";
 import { LaunchPage } from "./pages/LaunchPage";
@@ -41,6 +43,7 @@ export default function App() {
   const isWorkspace = isWorkspacePath(path);
   const isSample = isSamplePath(path);
   const isMembership = path === "/membership";
+  const isAccount = isAccountPath(path);
   const isLaunch = isLaunchPath(path);
   const isSamples = path === "/samples";
   const isProjects = path === "/projects";
@@ -103,6 +106,10 @@ export default function App() {
 
   if (isMembership) {
     return <MembershipPage />;
+  }
+
+  if (isAccount) {
+    return <AccountPage />;
   }
 
   if (isLaunch) {

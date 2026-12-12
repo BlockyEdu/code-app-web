@@ -17,6 +17,9 @@ importers:
       '@fontsource/jetbrains-mono':
         specifier: ^5.3.0
         version: 5.3.0
+      '@luminaryworks/account-center':
+        specifier: file:../../LuminaryWorks/shared/packages/account-center
+        version: file:../../LuminaryWorks/shared/packages/account-center(@ant-design/icons@6.3.4(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(antd@6.6.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@luminaryworks/auth-dev-proxy':
         specifier: ^0.2.2
         version: 0.2.2
@@ -279,6 +282,15 @@ packages:
 
   '@fontsource/jetbrains-mono@5.3.0':
     resolution: {integrity: sha512-fqDfB5I9f1p1TV486aUgB9t8zP84P0O1FtQR5Ol9vjwPy+S+EIGlVYm1cvj2W5shcZMTg2nZFdVMoH5wFu8a1A==}
+
+  '@luminaryworks/account-center@file:../../LuminaryWorks/shared/packages/account-center':
+    resolution: {directory: ../../LuminaryWorks/shared/packages/account-center, type: directory}
+    engines: {node: '>=24.0.0', pnpm: '>=11'}
+    peerDependencies:
+      '@ant-design/icons': ^6.0.0
+      antd: ^6.6.5
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
 
   '@luminaryworks/auth-dev-proxy@0.2.2':
     resolution: {integrity: sha512-g/SOo02z89YCg546FZpxHlBuLKSnmu8t8MU6N1Jm+VnTJmniRRXy3ppRaX63ZVvkV+l58nbUUzqj7zxPkkXU1w==}
@@ -1545,6 +1557,13 @@ snapshots:
   '@fontsource/inter@5.3.0': {}
 
   '@fontsource/jetbrains-mono@5.3.0': {}
+
+  '@luminaryworks/account-center@file:../../LuminaryWorks/shared/packages/account-center(@ant-design/icons@6.3.4(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(antd@6.6.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+    dependencies:
+      '@ant-design/icons': 6.3.4(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      antd: 6.6.5(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
 
   '@luminaryworks/auth-dev-proxy@0.2.2': {}
 

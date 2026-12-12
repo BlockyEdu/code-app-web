@@ -1599,5 +1599,30 @@
       "motion": "motion sensor",
       "sensorTemp": "temp sensor"
     }
+  },
+  "account": {
+    "entry": "Account center",
+    "openMenu": "Menu",
+    "groupSocial": "Social",
+    "groupBenefits": "Benefits",
+    "groupSystem": "System",
+    "messages": {
+      "title": "Messages"
+    },
+    "followingAndBlock": "Following & block list",
+    "invite": "Invite rewards",
+    "membership": "Membership",
+    "wallet": "Spend & offers",
+    "settings": "Account settings",
+    "notifications": "Notifications",
+    "membershipShared": "Your membership is shared by the programming and education platforms.",
+    "openEduAccount": "View on the education platform",
+    "validUntil": "Valid until {{date}}",
+    "profileName": "Name",
+    "profileUsername": "Username",
+    "profileId": "User ID",
+    "profileLanguage": "Language",
+    "returnBanner": "Return to your work when you are done here",
+    "returnButton": "Back to work"
   }
 }

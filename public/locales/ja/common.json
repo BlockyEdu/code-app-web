@@ -1599,5 +1599,30 @@
       "motion": "motion sensor",
       "sensorTemp": "temp sensor"
     }
+  },
+  "account": {
+    "entry": "アカウントセンター",
+    "openMenu": "メニュー",
+    "groupSocial": "ソーシャル",
+    "groupBenefits": "特典",
+    "groupSystem": "システム",
+    "messages": {
+      "title": "メッセージ"
+    },
+    "followingAndBlock": "フォローとブロック",
+    "invite": "招待特典",
+    "membership": "メンバーシップ",
+    "wallet": "利用と特典",
+    "settings": "アカウント設定",
+    "notifications": "通知",
+    "membershipShared": "メンバーシップはプログラミングと教育の両プラットフォームで共通です。",
+    "openEduAccount": "教育プラットフォームで見る",
+    "validUntil": "{{date}} まで有効",
+    "profileName": "名前",
+    "profileUsername": "ユーザー名",
+    "profileId": "ユーザー ID",
+    "profileLanguage": "言語",
+    "returnBanner": "ここでの操作が終わったら作業に戻れます",
+    "returnButton": "作業に戻る"
   }
 }

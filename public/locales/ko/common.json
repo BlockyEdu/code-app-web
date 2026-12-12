@@ -1599,5 +1599,30 @@
       "motion": "motion sensor",
       "sensorTemp": "temp sensor"
     }
+  },
+  "account": {
+    "entry": "계정 센터",
+    "openMenu": "메뉴",
+    "groupSocial": "소셜",
+    "groupBenefits": "혜택",
+    "groupSystem": "시스템",
+    "messages": {
+      "title": "메시지"
+    },
+    "followingAndBlock": "팔로잉 및 차단",
+    "invite": "초대 보상",
+    "membership": "멤버십",
+    "wallet": "사용 및 혜택",
+    "settings": "계정 설정",
+    "notifications": "알림",
+    "membershipShared": "멤버십은 코딩 플랫폼과 교육 플랫폼에서 함께 사용됩니다.",
+    "openEduAccount": "교육 플랫폼에서 보기",
+    "validUntil": "{{date}}까지 유효",
+    "profileName": "이름",
+    "profileUsername": "사용자 이름",
+    "profileId": "사용자 ID",
+    "profileLanguage": "언어",
+    "returnBanner": "여기서 마치면 하던 작업으로 돌아갈 수 있습니다",
+    "returnButton": "작업으로 돌아가기"
   }
 }

@@ -1599,5 +1599,30 @@
       "motion": "motion sensor",
       "sensorTemp": "temp sensor"
     }
+  },
+  "account": {
+    "entry": "Accountcentrum",
+    "openMenu": "Menu",
+    "groupSocial": "Sociaal",
+    "groupBenefits": "Voordelen",
+    "groupSystem": "Systeem",
+    "messages": {
+      "title": "Berichten"
+    },
+    "followingAndBlock": "Volgend en geblokkeerd",
+    "invite": "Uitnodigingsbeloningen",
+    "membership": "Lidmaatschap",
+    "wallet": "Uitgaven en aanbiedingen",
+    "settings": "Accountinstellingen",
+    "notifications": "Meldingen",
+    "membershipShared": "Je lidmaatschap geldt voor het programmeer- en het onderwijsplatform.",
+    "openEduAccount": "Bekijk op het onderwijsplatform",
+    "validUntil": "Geldig tot {{date}}",
+    "profileName": "Naam",
+    "profileUsername": "Gebruikersnaam",
+    "profileId": "Gebruikers-ID",
+    "profileLanguage": "Taal",
+    "returnBanner": "Als je hier klaar bent, ga je terug naar je werk",
+    "returnButton": "Terug naar werk"
   }
 }

@@ -1599,5 +1599,30 @@
       "motion": "人体传感",
       "sensorTemp": "温度传感"
     }
+  },
+  "account": {
+    "entry": "帳號中心",
+    "openMenu": "選單",
+    "groupSocial": "社交",
+    "groupBenefits": "權益",
+    "groupSystem": "系統",
+    "messages": {
+      "title": "訊息"
+    },
+    "followingAndBlock": "追蹤與黑名單",
+    "invite": "邀請獎勵",
+    "membership": "會員",
+    "wallet": "消費與優惠",
+    "settings": "帳號設定",
+    "notifications": "通知",
+    "membershipShared": "你的會員在程式平台與教育平台通用。",
+    "openEduAccount": "到教育平台查看",
+    "validUntil": "有效期限至 {{date}}",
+    "profileName": "名稱",
+    "profileUsername": "使用者名稱",
+    "profileId": "使用者 ID",
+    "profileLanguage": "語言",
+    "returnBanner": "處理完後可以回到剛才的工作",
+    "returnButton": "回到工作"
   }
 }

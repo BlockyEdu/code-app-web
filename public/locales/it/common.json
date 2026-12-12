@@ -1599,5 +1599,30 @@
       "motion": "motion sensor",
       "sensorTemp": "temp sensor"
     }
+  },
+  "account": {
+    "entry": "Centro account",
+    "openMenu": "Menu",
+    "groupSocial": "Social",
+    "groupBenefits": "Vantaggi",
+    "groupSystem": "Sistema",
+    "messages": {
+      "title": "Messaggi"
+    },
+    "followingAndBlock": "Seguiti e bloccati",
+    "invite": "Premi invito",
+    "membership": "Abbonamento",
+    "wallet": "Spese e offerte",
+    "settings": "Impostazioni account",
+    "notifications": "Notifiche",
+    "membershipShared": "Il tuo abbonamento vale per la piattaforma di programmazione e per quella didattica.",
+    "openEduAccount": "Vedi sulla piattaforma didattica",
+    "validUntil": "Valido fino al {{date}}",
+    "profileName": "Nome",
+    "profileUsername": "Nome utente",
+    "profileId": "ID utente",
+    "profileLanguage": "Lingua",
+    "returnBanner": "Quando hai finito qui, torna al tuo lavoro",
+    "returnButton": "Torna al lavoro"
   }
 }

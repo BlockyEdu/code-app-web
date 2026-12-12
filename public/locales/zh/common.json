@@ -1599,5 +1599,30 @@
       "motion": "人体传感",
       "sensorTemp": "温度传感"
     }
+  },
+  "account": {
+    "entry": "账号中心",
+    "openMenu": "菜单",
+    "groupSocial": "社交",
+    "groupBenefits": "权益",
+    "groupSystem": "系统",
+    "messages": {
+      "title": "消息"
+    },
+    "followingAndBlock": "关注与黑名单",
+    "invite": "邀请奖励",
+    "membership": "会员",
+    "wallet": "消费与优惠",
+    "settings": "账号设置",
+    "notifications": "通知",
+    "membershipShared": "你的会员在编程平台和教育平台通用。",
+    "openEduAccount": "到教育平台查看",
+    "validUntil": "有效期至 {{date}}",
+    "profileName": "名称",
+    "profileUsername": "用户名",
+    "profileId": "用户 ID",
+    "profileLanguage": "语言",
+    "returnBanner": "处理完后可以回到刚才的工作",
+    "returnButton": "回到工作"
   }
 }

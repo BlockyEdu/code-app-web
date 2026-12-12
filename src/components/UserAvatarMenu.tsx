@@ -1,8 +1,9 @@
-import { CrownOutlined, LogoutOutlined, UserOutlined } from "@ant-design/icons";
+import { CrownOutlined, IdcardOutlined, LogoutOutlined, UserOutlined } from "@ant-design/icons";
 import { Avatar, Button, Dropdown } from "antd";
 import type { AuthUser } from "../lib/auth-store";
 import { t } from "../lib/i18n";
 import { useLocaleStore } from "../lib/locale-store";
+import { navigate } from "../lib/navigate";
 import { openMembership } from "../lib/site-links";
 import styles from "./UserAvatarMenu.module.scss";
 
@@ -52,6 +53,15 @@ export function UserAvatarMenu({
               <div className={styles.username}>@{user.username}</div>
             </div>
           </div>
+          <Button
+            type="text"
+            size="small"
+            className={styles.menuBtn}
+            icon={<IdcardOutlined />}
+            onClick={() => navigate("/account")}
+          >
+            {t("account.entry")}
+          </Button>
           <Button
             type="text"
             size="small"
