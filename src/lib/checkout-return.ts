@@ -80,6 +80,35 @@ export function checkoutOrderSettled(result: Record<string, unknown>): boolean {
   return status === "paid" || status === "fulfilled";
 }
 
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    globalThis.setTimeout(resolve, ms);
+  });
+}
+
+/**
+ * Complete an order until Entitlement reports paid/fulfilled.
+ * Creem return URLs can arrive a beat before provider confirmation.
+ */
+export async function settleCheckoutOrder(input: {
+  orderId: string;
+  complete: (orderId: string) => Promise<Record<string, unknown>>;
+  attempts?: number;
+  delayMs?: number;
+  signal?: { cancelled?: boolean };
+}): Promise<{ settled: boolean; result: Record<string, unknown> | null }> {
+  const attempts = Math.max(1, input.attempts ?? 8);
+  const delayMs = Math.max(250, input.delayMs ?? 1500);
+  let result: Record<string, unknown> | null = null;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (input.signal?.cancelled) return { settled: false, result };
+    result = await input.complete(input.orderId);
+    if (checkoutOrderSettled(result)) return { settled: true, result };
+    if (attempt < attempts - 1) await delay(delayMs);
+  }
+  return { settled: false, result };
+}
+
 /**
  * Read the order to finish. The first caller completes it; a remount in the
  * same page load does not start a second complete.

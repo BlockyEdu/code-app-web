@@ -8,11 +8,16 @@ import {
 /** Registry and route rules: @luminaryworks/account-center, spec/account-center-spec.md. */
 const PRODUCT = "code" as const;
 
-/**
- * Shared panels whose data code-server can serve today. The rest (wallet, messages, following,
- * invite, notifications) stay hidden until the unified account service ships.
- */
-const ENABLED_PANELS: ReadonlySet<string> = new Set(["membership", "settings"]);
+/** Shared panels code-server can serve through the account BFF. Learning panels stay hidden. */
+const ENABLED_PANELS: ReadonlySet<string> = new Set([
+  "messages",
+  "following",
+  "invite",
+  "membership",
+  "wallet",
+  "settings",
+  "notifications",
+]);
 
 export const RETURN_PREFIXES = ["/workspace", "/projects", "/samples", "/sample"] as const;
 

@@ -1,8 +1,16 @@
-import { AccountShell } from "@luminaryworks/account-center";
+import {
+  AccountShell,
+  InvitePanel,
+  MessagesPanel,
+  NotificationPanel,
+  SocialPanel,
+  WalletPanel,
+} from "@luminaryworks/account-center";
 import "@luminaryworks/account-center/account-center.css";
 import { Alert, Button, Spin } from "antd";
 import { useEffect, useState } from "react";
 import { AccountMembershipPanel } from "../account/membership-panel";
+import { CodeAccountPanelHost } from "../account/panel-host";
 import { AccountSettingsPanel } from "../account/settings-panel";
 import {
   accountHref,
@@ -10,6 +18,7 @@ import {
   parseAccountPanel,
   safeAccountReturnPath,
 } from "../lib/account-route";
+import { api } from "../lib/api";
 import { useAuthStore } from "../lib/auth-store";
 import { t } from "../lib/i18n";
 import { rememberPostLoginPath } from "../lib/idp";
@@ -36,6 +45,7 @@ function AccountContent() {
   const params = useSearchParams();
   const panel = parseAccountPanel(params.get("panel"));
   const from = safeAccountReturnPath(params.get("from"));
+  const [projectCount, setProjectCount] = useState<number | null>(null);
 
   useEffect(() => {
     if (!initialized || user) return;
@@ -46,6 +56,22 @@ function AccountContent() {
   useEffect(() => {
     if (user) void fetchMembership();
   }, [user, fetchMembership]);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    api
+      .listProjects()
+      .then((rows) => {
+        if (!cancelled) setProjectCount(Array.isArray(rows) ? rows.length : 0);
+      })
+      .catch(() => {
+        if (!cancelled) setProjectCount(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   if (!initialized || !user) {
     return (
@@ -58,6 +84,17 @@ function AccountContent() {
   const displayName = user.name || user.username;
   const renderPanel = () => {
     switch (panel) {
+      case "messages":
+        return <MessagesPanel />;
+      case "following":
+      case "blacklist":
+        return <SocialPanel />;
+      case "invite":
+        return <InvitePanel />;
+      case "wallet":
+        return <WalletPanel />;
+      case "notifications":
+        return <NotificationPanel />;
       case "settings":
         return <AccountSettingsPanel />;
       default:
@@ -66,34 +103,39 @@ function AccountContent() {
   };
 
   return (
-    <AccountShell
-      product="code"
-      t={t}
-      displayName={displayName}
-      activePanel={panel}
-      enabledPanels={isCodePanelEnabled}
-      onSelect={(id) =>
-        navigate(accountHref(id, { tab: params.get("tab"), from: params.get("from") }))
-      }
-      openMenuLabel={t("account.openMenu")}
-      banner={
-        from ? (
-          <Alert
-            type="info"
-            showIcon
-            title={t("account.returnBanner")}
-            action={
-              <Button type="primary" onClick={() => navigate(from)}>
-                {t("account.returnButton")}
-              </Button>
-            }
-            style={{ marginBottom: 16 }}
-          />
-        ) : null
-      }
-    >
-      {renderPanel()}
-    </AccountShell>
+    <CodeAccountPanelHost>
+      <AccountShell
+        product="code"
+        t={t}
+        displayName={displayName}
+        stats={
+          projectCount == null ? undefined : [{ value: projectCount, label: t("account.projects") }]
+        }
+        activePanel={panel}
+        enabledPanels={isCodePanelEnabled}
+        onSelect={(id) =>
+          navigate(accountHref(id, { tab: params.get("tab"), from: params.get("from") }))
+        }
+        openMenuLabel={t("account.openMenu")}
+        banner={
+          from ? (
+            <Alert
+              type="info"
+              showIcon
+              title={t("account.returnBanner")}
+              action={
+                <Button type="primary" onClick={() => navigate(from)}>
+                  {t("account.returnButton")}
+                </Button>
+              }
+              style={{ marginBottom: 16 }}
+            />
+          ) : null
+        }
+      >
+        {renderPanel()}
+      </AccountShell>
+    </CodeAccountPanelHost>
   );
 }
 

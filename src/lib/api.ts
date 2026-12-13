@@ -878,4 +878,48 @@ export const api = {
     }),
   commerceOrderStatus: (id: string) =>
     request<Record<string, unknown>>(`/commerce/orders/${encodeURIComponent(id)}`),
+  commerceListOrders: (page = 1, pageSize = 20) =>
+    request<{
+      items: Record<string, unknown>[];
+      page: number;
+      pageSize: number;
+      total: number;
+    }>(
+      `/commerce/orders?page=${encodeURIComponent(String(page))}&pageSize=${encodeURIComponent(String(pageSize))}`,
+    ),
+
+  getAccountProfile: () => request<Record<string, unknown>>("/account/profile"),
+  updateAccountProfile: (body: Record<string, unknown>) =>
+    request<Record<string, unknown>>("/account/profile", {
+      method: "PUT",
+      body: JSON.stringify(body),
+    }),
+  listMessages: () =>
+    request<{ items: Record<string, unknown>[]; unread?: number }>("/account/messages"),
+  readMessage: (id: string) =>
+    request<Record<string, unknown>>(`/account/messages/${encodeURIComponent(id)}/read`, {
+      method: "POST",
+    }),
+  readAllMessages: () => request<{ ok: boolean }>("/account/messages/read-all", { method: "POST" }),
+  listMessageReplies: (id: string) =>
+    request<{ items: Record<string, unknown>[] }>(
+      `/account/messages/${encodeURIComponent(id)}/replies`,
+    ),
+  addMessageReply: (id: string, content: string) =>
+    request<Record<string, unknown>>(`/account/messages/${encodeURIComponent(id)}/replies`, {
+      method: "POST",
+      body: JSON.stringify({ content }),
+    }),
+  listSocial: (type?: "follow" | "block") =>
+    request<{ items: Record<string, unknown>[] }>(`/account/social${type ? `?type=${type}` : ""}`),
+  removeSocial: (id: string) =>
+    request<{ ok: boolean }>(`/account/social/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  getInvite: () => request<Record<string, unknown>>("/account/invite"),
+  getNotificationSettings: () => request<Record<string, boolean>>("/account/notifications"),
+  updateNotificationSettings: (settings: Record<string, boolean>) =>
+    request<Record<string, boolean>>("/account/notifications", {
+      method: "PUT",
+      body: JSON.stringify({ settings }),
+    }),
+  listCoupons: () => request<{ items: Record<string, unknown>[] }>("/account/coupons"),
 };

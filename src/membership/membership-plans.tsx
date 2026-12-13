@@ -151,7 +151,7 @@ export function MembershipPlanGrid(props: {
     (props.currentPlan === "pro" ||
       props.currentPlan === "ultra" ||
       props.currentPlan === "enterprise");
-  const featuredKey: TierKey = paidPlan ? (props.currentPlan as TierKey) : "pro";
+  const featuredKey: TierKey = paidPlan ? (props.currentPlan as TierKey) : "ultra";
 
   return (
     <div className={`membership-plans${props.flat ? " membership-plans--flat" : ""}`}>

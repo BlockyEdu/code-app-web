@@ -8,18 +8,24 @@ import {
 } from "./account-route";
 
 describe("account route (code)", () => {
-  it("falls back to membership for edu-only and not-yet-enabled panels", () => {
+  it("falls back to membership for edu-only panels", () => {
     expect(parseAccountPanel("courses")).toBe("membership");
     expect(parseAccountPanel("overview")).toBe("membership");
-    expect(parseAccountPanel("wallet")).toBe("membership");
     expect(parseAccountPanel(null)).toBe("membership");
     expect(parseAccountPanel("settings")).toBe("settings");
+    expect(parseAccountPanel("wallet")).toBe("wallet");
+    expect(parseAccountPanel("messages")).toBe("messages");
   });
 
-  it("only enables membership and settings for now", () => {
+  it("enables the shared panels and keeps learning panels off", () => {
     expect(isCodePanelEnabled("membership")).toBe(true);
     expect(isCodePanelEnabled("settings")).toBe(true);
-    expect(isCodePanelEnabled("wallet")).toBe(false);
+    expect(isCodePanelEnabled("wallet")).toBe(true);
+    expect(isCodePanelEnabled("messages")).toBe(true);
+    expect(isCodePanelEnabled("following")).toBe(true);
+    expect(isCodePanelEnabled("invite")).toBe(true);
+    expect(isCodePanelEnabled("notifications")).toBe(true);
+    expect(isCodePanelEnabled("courses")).toBe(false);
   });
 
   it("drops edu-only settings tabs", () => {

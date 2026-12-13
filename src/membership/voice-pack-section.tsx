@@ -2,7 +2,7 @@ import { CheckCircleFilled } from "@ant-design/icons";
 import { Alert, App, Button, QRCode, Radio, Skeleton, Typography } from "antd";
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
-import { rememberCheckoutOrder } from "../lib/checkout-return";
+import { rememberCheckoutOrder, settleCheckoutOrder } from "../lib/checkout-return";
 import {
   type CheckoutAction,
   type CommerceJson,
@@ -113,6 +113,7 @@ export function VoicePackSection(props: {
   const [methodId, setMethodId] = useState("");
   const [action, setAction] = useState<CheckoutAction | null>(null);
   const [pending, setPending] = useState(false);
+  const [pendingOrderId, setPendingOrderId] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -152,6 +153,38 @@ export function VoicePackSection(props: {
     })();
   }, []);
 
+  useEffect(() => {
+    if ((!pending && action?.kind !== "qr") || !pendingOrderId) return;
+    const signal = { cancelled: false };
+    void (async () => {
+      try {
+        const { settled } = await settleCheckoutOrder({
+          orderId: pendingOrderId,
+          complete: (id) => api.commerceCompleteOrder(id, {}),
+          signal,
+        });
+        if (signal.cancelled) return;
+        if (!settled) {
+          message.info(t("membership.paymentConfirming"));
+          return;
+        }
+        setPending(false);
+        setPendingOrderId("");
+        setAction(null);
+        await useMembershipStore.getState().fetchMembership();
+        message.success(t("membership.topUpPaid"));
+        props.onPaid?.();
+      } catch (err) {
+        if (!signal.cancelled) {
+          message.error(err instanceof Error ? err.message : t("membership.busy"));
+        }
+      }
+    })();
+    return () => {
+      signal.cancelled = true;
+    };
+  }, [action?.kind, message, pending, pendingOrderId, props.onPaid]);
+
   const applyPayResult = async (paid: CommerceJson, id: string, successKey: string) => {
     const next = nextCheckoutAction(paid, id);
     if (next.kind === "redirect") {
@@ -162,6 +195,7 @@ export function VoicePackSection(props: {
     if (next.kind === "complete") {
       const status = (paid.order as CommerceJson | undefined)?.status ?? paid.status;
       if (!isPaidLikeOrderStatus(status)) {
+        setPendingOrderId(id);
         setPending(true);
         return;
       }
@@ -169,6 +203,9 @@ export function VoicePackSection(props: {
       message.success(t(successKey));
       props.onPaid?.();
       return;
+    }
+    if (next.kind === "qr") {
+      setPendingOrderId(id);
     }
     setAction(next);
   };
@@ -182,6 +219,7 @@ export function VoicePackSection(props: {
     setBusy(true);
     setAction(null);
     setPending(false);
+    setPendingOrderId("");
     try {
       await api.acceptCurrentLegalPolicy().catch(() => undefined);
       const order = await api.commerceCreateOrder(

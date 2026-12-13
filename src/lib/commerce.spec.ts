@@ -59,4 +59,15 @@ describe("checkout actions", () => {
       ),
     ).toHaveLength(1);
   });
+
+  it("reads nested payment.checkoutUrl so Creem top-up redirects instead of pending", () => {
+    const action = nextCheckoutAction(
+      {
+        order: { id: "o1", status: "pending_payment" },
+        payment: { checkoutUrl: "https://creem.example/pay", status: "pending" },
+      },
+      "o1",
+    );
+    expect(action).toEqual({ kind: "redirect", url: "https://creem.example/pay" });
+  });
 });

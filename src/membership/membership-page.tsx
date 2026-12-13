@@ -13,6 +13,7 @@ import {
   beginCheckoutReturn,
   checkoutReturnPath,
   hasCheckoutReturnQuery,
+  settleCheckoutOrder,
 } from "../lib/checkout-return";
 import { type CommerceJson, checkoutEntryVisible } from "../lib/commerce";
 import { t } from "../lib/i18n";
@@ -80,7 +81,7 @@ export function MembershipScreen() {
   const monetizationHosted = membership?.monetization === "hosted" || import.meta.env.DEV;
   const paidPlan =
     signedIn && (currentPlan === "pro" || currentPlan === "ultra" || currentPlan === "enterprise");
-  const featuredKey: TierKey = paidPlan ? (currentPlan as TierKey) : "pro";
+  const featuredKey: TierKey = paidPlan ? (currentPlan as TierKey) : "ultra";
 
   const proMonth = catalogItems
     ? pickPlanOffering(catalogItems, "pro", "month", payCurrencies)
@@ -168,13 +169,31 @@ export function MembershipScreen() {
       navigate(checkoutReturnPath("/membership", params));
     }
     if (!started.shouldComplete || !started.orderId) return;
-    void api
-      .commerceCompleteOrder(started.orderId, {})
-      .then(async () => {
+    const orderId = started.orderId;
+    const signal = { cancelled: false };
+    void (async () => {
+      try {
+        const { settled } = await settleCheckoutOrder({
+          orderId,
+          complete: (id) => api.commerceCompleteOrder(id, {}),
+          signal,
+        });
+        if (signal.cancelled) return;
+        if (!settled) {
+          message.info(t("membership.paymentConfirming"));
+          return;
+        }
         await useMembershipStore.getState().fetchMembership();
         message.success(t("membership.returnComplete"));
-      })
-      .catch((err) => message.error(err instanceof Error ? err.message : t("membership.busy")));
+      } catch (err) {
+        if (!signal.cancelled) {
+          message.error(err instanceof Error ? err.message : t("membership.busy"));
+        }
+      }
+    })();
+    return () => {
+      signal.cancelled = true;
+    };
   }, [message, search, signedIn]);
 
   const buyPlan = (planKey: string) => {

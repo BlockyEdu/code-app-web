@@ -26,19 +26,38 @@ export type CheckoutAction =
   | { kind: "manual"; instructions: string }
   | { kind: "complete"; orderId: string };
 
+/**
+ * Entitlement pay responses nest checkoutUrl / qr under `payment` or `attempt`.
+ * Read those nested fields or top-up stays on "pending confirmation" instead of redirecting.
+ */
 export function nextCheckoutAction(payResult: CommerceJson, orderId: string): CheckoutAction {
+  const attempt =
+    payResult.attempt && typeof payResult.attempt === "object"
+      ? (payResult.attempt as CommerceJson)
+      : null;
+  const payment =
+    payResult.payment && typeof payResult.payment === "object"
+      ? (payResult.payment as CommerceJson)
+      : null;
   const qr =
     (typeof payResult.qrPayload === "string" && payResult.qrPayload) ||
     (typeof payResult.qrCode === "string" && payResult.qrCode) ||
+    (typeof attempt?.qrPayload === "string" && attempt.qrPayload) ||
+    (typeof payment?.qrPayload === "string" && payment.qrPayload) ||
     "";
   if (qr) return { kind: "qr", qrPayload: qr };
   const url =
     (typeof payResult.checkoutUrl === "string" && payResult.checkoutUrl) ||
     (typeof payResult.redirectUrl === "string" && payResult.redirectUrl) ||
+    (typeof attempt?.checkoutUrl === "string" && attempt.checkoutUrl) ||
+    (typeof attempt?.redirectUrl === "string" && attempt.redirectUrl) ||
+    (typeof payment?.checkoutUrl === "string" && payment.checkoutUrl) ||
+    (typeof payment?.redirectUrl === "string" && payment.redirectUrl) ||
     "";
   if (url) return { kind: "redirect", url };
-  const action = payResult.action;
-  if (action && typeof action === "object") {
+  const actionCandidates = [payResult.action, attempt?.action, payment?.action];
+  for (const action of actionCandidates) {
+    if (!action || typeof action !== "object") continue;
     const type = String((action as CommerceJson).type ?? "");
     if (type.includes("manual")) {
       return {
